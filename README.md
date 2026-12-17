@@ -83,7 +83,7 @@ curl -s https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages
 
 ## The API: `pages.json`
 
-Every set has a manifest of the same shape. `pages.json` is the Hafs one and the default. One GET returns every page number with its ready-made CDN URL, so a client never has to build a string.
+Every set has a manifest of the same shape. `pages.json` is the Hafs one and the default. One GET returns every page number with its ready-made CDN URL, so a client never has to build a string, and the same file carries the index of all six riwayat under `riwayat`, so a client that reads only `pages.json` still finds every set.
 
 ```json
 {
@@ -102,9 +102,31 @@ Every set has a manifest of the same shape. `pages.json` is the Hafs one and the
 | --- | --- | --- |
 | `status` | string | `"success"` when the manifest was generated correctly |
 | `total_pages` | number | always `604` |
-| `pages` | array | one entry per page, in mushaf page order |
+| `riwayat_count` | number | how many sets this repository publishes, currently `6` |
+| `default_riwayah` | string | which set the `pages` array in this file is, `"hafs"` |
+| `riwayat` | array | one entry per set: `slug`, `name`, `name_ar`, `total_pages`, `manifest`, `image_base` |
+| `pages` | array | one entry per page of the default set, in mushaf page order |
 | `pages[].page_number` | number | 1 to 604 |
 | `pages[].page_url` | string | absolute jsDelivr URL for that page |
+
+The `riwayat` block is the same six entries as [`riwayat.json`](riwayat.json). One entry looks like this, and the Hafs entry's `manifest` is `pages.json` itself:
+
+```json
+"riwayat_count": 6,
+"default_riwayah": "hafs",
+"riwayat": [
+  {
+    "slug": "warsh",
+    "name": "Warsh 'an Nafi'",
+    "name_ar": "ورش عن نافع",
+    "total_pages": 604,
+    "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.warsh.json",
+    "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/warsh"
+  }
+]
+```
+
+Everything that read `pages.json` before still reads it the same way: the three original keys are unchanged and `pages` still holds the same 604 Hafs entries in the same order.
 
 Read it in a browser and preload the first two pages:
 
@@ -271,7 +293,7 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 
 **الموقع:** https://ahmedmohamedgaber.github.io/motakafi-mushaf/
 
-**ملف الروابط:** `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json` لحفص، ولكل رواية ملفها: `pages.warsh.json` و`pages.qalun.json` و`pages.shubah.json` و`pages.duri.json` و`pages.susi.json`.
+**ملف الروابط:** `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json` لحفص، ولكل رواية ملفها: `pages.warsh.json` و`pages.qalun.json` و`pages.shubah.json` و`pages.duri.json` و`pages.susi.json`. وملف `pages.json` نفسه فيه قائمة الروايات الستة كلها تحت `riwayat`، فمن يفتحه يجد كل الروايات ومساراتها.
 
 **نمط رابط الصفحة:**
 
