@@ -2,7 +2,9 @@
 
 Where the page images in this repository come from, how they were made, and on what terms they may be used.
 
-The **Hafs** set (`images/001.webp` to `604.webp`, `pages.json`) predates this document and is not covered by it; its source is recorded in the README as quran.yousefheiba.com.
+## Hafs 'an Asim — `images/hafs/`, `pages.json`
+
+The Hafs set is the Madinah mushaf pages from the King Fahd Glorious Qur'an Printing Complex's Hafs edition, 604 pages, published as 654 × 960 WebP in `images/hafs/001.webp` to `604.webp` with `pages.json` as its manifest. The set was published before this record was started, so no source file was kept and no PDF hash can be recorded for it; the other five sets below each name their source file, edition and SHA-256. The images were cropped and resized to 654 × 960 and not otherwise altered.
 
 ---
 

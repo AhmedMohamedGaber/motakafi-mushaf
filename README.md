@@ -6,7 +6,7 @@
 [![size](https://img.shields.io/badge/654%C3%97960-px-5b4bb7.svg)](#image-specifications)
 [![manifest](https://img.shields.io/badge/manifest-pages.json-8a6d3b.svg)](#the-api-pagesjson)
 
-The complete Madinah mushaf as page images: all 604 pages of the Quran, one WebP file per page, 654 × 960, served from the jsDelivr CDN. There is no server to run and no API key to get. One JSON manifest lists every page URL, and a single URL pattern builds any page.
+The complete Madinah mushaf as page images, in six riwayat: Hafs, Warsh, Qalun, Shu'bah, al-Duri and al-Susi. Every set is 604 pages, one WebP file per page, 654 × 960, served from the jsDelivr CDN. There is no server to run and no API key to get. One JSON manifest per set lists every page URL, and a single URL pattern builds any page. Hafs is the default set and keeps `pages.json`.
 
 **Manifest (the API):** https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json
 
@@ -27,7 +27,8 @@ A static image set for Quran apps, mushaf readers, hifz trackers, print previews
 
 | | |
 | --- | --- |
-| 604 mushaf page images | `images/hafs/001.webp` to `images/hafs/604.webp`, 654 × 960 WebP |
+| 6 riwayat, 604 pages each | Hafs (`pages.json`, `images/hafs/`), Warsh, Qalun, Shu'bah, al-Duri, al-Susi, 654 × 960 WebP |
+| Hafs page images | `images/hafs/001.webp` to `images/hafs/604.webp` |
 | Manifest | [`pages.json`](pages.json), 84 KB, page number to CDN URL |
 | Total size | about 172 MB of images: 97 MB Hafs, 75 MB Warsh |
 | Delivery | jsDelivr CDN, CORS open, browser cache 7 days |
@@ -57,6 +58,8 @@ The Warsh pages come from the King Fahd Glorious Qur'an Printing Complex's own W
 ---
 
 ## The API: `pages.json`
+
+`pages.json` is the Hafs set, the default. Every other riwayah has a manifest of the same shape: `pages.warsh.json`, `pages.qalun.json`, `pages.shubah.json`, `pages.duri.json`, `pages.susi.json`. `riwayat.json` lists all six with their manifest and image base URL.
 
 `pages.json` is the whole API. One GET returns every page number with its ready-made CDN URL, so a client never has to build a string.
 
@@ -169,7 +172,7 @@ print(page_url(604))
 
 | Property | Value |
 | --- | --- |
-| Pages | 604, the complete mushaf |
+| Pages | 604 per set, the complete mushaf |
 | Format | WebP, lossy, with alpha channel |
 | Dimensions | 654 × 960 px, portrait |
 | File size | 148 KB to 236 KB per page, 165 KB average |
