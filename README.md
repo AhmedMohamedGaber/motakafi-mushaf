@@ -10,13 +10,13 @@ The complete Madinah mushaf as page images: all 604 pages of the Quran, one WebP
 
 **Manifest (the API):** https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json
 
-**Image URL pattern:** `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/{page}.webp`
+**Image URL pattern:** `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/{page}.webp`
 
 **Landing page:** https://ahmedmohamedgaber.github.io/motakafi-mushaf/
 
 | | | |
 | --- | --- | --- |
-| ![Mushaf page 1, Al-Fatihah](https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/001.webp) | ![Mushaf page 2, the opening of Al-Baqarah](https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/002.webp) | ![Mushaf page 604, Al-Ikhlas, Al-Falaq and An-Nas](https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/604.webp) |
+| ![Mushaf page 1, Al-Fatihah](https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/001.webp) | ![Mushaf page 2, the opening of Al-Baqarah](https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/002.webp) | ![Mushaf page 604, Al-Ikhlas, Al-Falaq and An-Nas](https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/604.webp) |
 | Page 1, Al-Fatihah | Page 2, the opening of Al-Baqarah | Page 604, Al-Ikhlas, Al-Falaq, An-Nas |
 
 ---
@@ -27,7 +27,7 @@ A static image set for Quran apps, mushaf readers, hifz trackers, print previews
 
 | | |
 | --- | --- |
-| 604 mushaf page images | `images/001.webp` to `images/604.webp`, 654 × 960 WebP |
+| 604 mushaf page images | `images/hafs/001.webp` to `images/hafs/604.webp`, 654 × 960 WebP |
 | Manifest | [`pages.json`](pages.json), 84 KB, page number to CDN URL |
 | Total size | about 172 MB of images: 97 MB Hafs, 75 MB Warsh |
 | Delivery | jsDelivr CDN, CORS open, browser cache 7 days |
@@ -41,7 +41,7 @@ Riwayat are published here, each in its own folder with its own manifest. Every 
 
 | Riwayah | Pages | Images | Manifest | Files |
 | --- | --- | --- | --- | --- |
-| Hafs 'an Asim | 604 | `images/` | [`pages.json`](pages.json) | `001.webp` to `604.webp` |
+| Hafs 'an Asim | 604 | `images/hafs/` | [`pages.json`](pages.json) | `001.webp` to `604.webp` |
 | Warsh 'an Nafi' | 604 | `images/warsh/` | [`pages.warsh.json`](pages.warsh.json) | `001.webp` to `604.webp` |
 | Qalun 'an Nafi' | 604 | `images/qalun/` | [`pages.qalun.json`](pages.qalun.json) | `001.webp` to `604.webp` |
 | Shu'bah 'an Asim | 604 | `images/shubah/` | [`pages.shubah.json`](pages.shubah.json) | `001.webp` to `604.webp` |
@@ -71,7 +71,7 @@ curl https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.js
   "pages": [
     {
       "page_number": 1,
-      "page_url": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/001.webp"
+      "page_url": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/001.webp"
     }
   ]
 }
@@ -115,15 +115,15 @@ print(manifest["total_pages"], manifest["pages"][603]["page_url"])
 One pattern covers the mushaf. `{page}` is the page number from `001` to `604`, zero-padded to three digits.
 
 ```
-https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/{page}.webp
+https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/{page}.webp
 ```
 
 | Page | URL |
 | --- | --- |
-| 1 | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/001.webp` |
-| 2 | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/002.webp` |
-| 100 | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/100.webp` |
-| 604 | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/604.webp` |
+| 1 | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/001.webp` |
+| 2 | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/002.webp` |
+| 100 | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/100.webp` |
+| 604 | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/604.webp` |
 
 Page 1 is Al-Fatihah and page 604 is the last page of the mushaf. Every image is a full page as printed, with its own page number in the footer, so page order is the mushaf's page order and no other mapping is needed.
 
@@ -135,7 +135,7 @@ Page 1 is Al-Fatihah and page 604 is the last page of the mushaf. Every image is
 
 ```html
 <img
-  src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/001.webp"
+  src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/001.webp"
   width="654" height="960" loading="lazy"
   alt="Quran mushaf page 1, Al-Fatihah">
 ```
@@ -203,7 +203,7 @@ accept-ranges: bytes
 - **Load what is shown:** a full mushaf is about 97 MB. Lazy-load images, preload the next page or two, and never fetch all 604 at once.
 - **Set `width` and `height`:** 654 × 960 keeps the layout stable while a page loads and prevents reflow when a reader turns the page.
 - **Ranges:** `accept-ranges: bytes` lets a client resume a partial download.
-- **Fallback:** `https://raw.githubusercontent.com/AhmedMohamedGaber/motakafi-mushaf/main/images/001.webp` serves the same file straight from GitHub, with no CDN in front.
+- **Fallback:** `https://raw.githubusercontent.com/AhmedMohamedGaber/motakafi-mushaf/main/images/hafs/001.webp` serves the same file straight from GitHub, with no CDN in front.
 
 jsDelivr is free for open source projects. For heavy commercial traffic, check jsDelivr's current usage terms, or mirror the images somewhere you control.
 
@@ -245,7 +245,7 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 
 **نمط رابط الصفحة:**
 
-`https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/{رقم الصفحة}.webp`
+`https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/{رقم الصفحة}.webp`
 
 رقم الصفحة من `001` إلى `604` بثلاثة أرقام، مثل `001.webp` للفاتحة و`604.webp` لآخر المصحف.
 
@@ -253,7 +253,7 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 
 ```html
 <img
-  src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/001.webp"
+  src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/001.webp"
   width="654" height="960" loading="lazy"
   alt="صفحة ١ من المصحف">
 ```
@@ -281,3 +281,20 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 **تنبيه:** رقم الصفحة في رواية ورش ليس هو رقم الصفحة في رواية حفص، لأن عدد الآيات يختلف بين الروايات، فرقم الصفحة لا يُنقل من رواية إلى أخرى. انقل السورة ورقم الآية، ثم ابحث عن الصفحة في ملف روابط تلك الرواية.
 
 </div>
+
+---
+
+## Page image locations
+
+Every riwayah has its own folder, and the folder is part of the URL:
+
+| Riwayah | Folder |
+| --- | --- |
+| Hafs 'an Asim | `images/hafs/` |
+| Warsh 'an Nafi' | `images/warsh/` |
+| Qalun 'an Nafi' | `images/qalun/` |
+| Shu'bah 'an Asim | `images/shubah/` |
+| Al-Duri 'an Abi 'Amr | `images/duri/` |
+| Al-Susi 'an Abi 'Amr | `images/susi/` |
+
+The Hafs pages used to sit directly in `images/` (`images/001.webp`). They now live in `images/hafs/001.webp`; the files themselves are unchanged, byte for byte, and `pages.json` already points at the new paths. Any URL that was built by hand from the old pattern needs `hafs/` added after `images/`; anything that reads `pages.json` needs no change at all.
