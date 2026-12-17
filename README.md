@@ -21,7 +21,7 @@
 | --- | --- |
 | **Site** | https://ahmedmohamedgaber.github.io/motakafi-mushaf/ |
 | **All six sets** | [`riwayat.json`](riwayat.json), manifest and image base URL for each riwayah |
-| **Hafs manifest** | https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json |
+| **Hafs manifest** | https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.hafs.json |
 | **Hafs image pattern** | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/{page}.webp` |
 
 ---
@@ -45,14 +45,14 @@ Each set is the page exactly as the Complex printed it: the border, the surah he
 
 | Riwayah | Folder | Manifest | Size | Average page |
 | --- | --- | --- | --- | --- |
-| Hafs 'an Asim | `images/hafs/` | [`pages.json`](pages.json) | 102 MB | 165 KB |
+| Hafs 'an Asim | `images/hafs/` | [`pages.hafs.json`](pages.hafs.json) | 102 MB | 165 KB |
 | Warsh 'an Nafi' | `images/warsh/` | [`pages.warsh.json`](pages.warsh.json) | 75 MB | 122 KB |
 | Qalun 'an Nafi' | `images/qalun/` | [`pages.qalun.json`](pages.qalun.json) | 82 MB | 133 KB |
 | Shu'bah 'an Asim | `images/shubah/` | [`pages.shubah.json`](pages.shubah.json) | 74 MB | 119 KB |
 | Al-Duri 'an Abi 'Amr | `images/duri/` | [`pages.duri.json`](pages.duri.json) | 73 MB | 119 KB |
 | Al-Susi 'an Abi 'Amr | `images/susi/` | [`pages.susi.json`](pages.susi.json) | 70 MB | 113 KB |
 
-Each set is 604 files named `001.webp` up to `604.webp`, 654 × 960. All six together are about 477 MB of images. Hafs keeps the bare `pages.json` name because it was the first set and the one most apps read.
+Each set is 604 files named `001.webp` up to `604.webp`, 654 × 960. All six together are about 477 MB of images. The naming is the same for all six, with no exception for Hafs: one manifest `pages.<slug>.json` and one image folder `images/<slug>/`. `pages.json` stays as the entry point, so anything that already reads it keeps working.
 
 [`riwayat.json`](riwayat.json) is the index: for each riwayah, its slug, its Arabic and English names, its page count, its manifest URL and its image base URL. Read that one file when your app has to offer all six.
 
@@ -83,7 +83,7 @@ curl -s https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages
 
 ## The API: `pages.json`
 
-Every set has a manifest of the same shape. `pages.json` is the Hafs one and the default. One GET returns every page number with its ready-made CDN URL, so a client never has to build a string, and the same file carries the index of all six riwayat under `riwayat`, so a client that reads only `pages.json` still finds every set.
+Every set has a manifest of the same shape. `pages.json` is the entry point: it carries the index of all six riwayat under `riwayat` plus the 604 Hafs pages, so a client that reads only `pages.json` finds every set. Hafs also has its own `pages.hafs.json`, built exactly like the other five, and the index points at it.
 
 ```json
 {
@@ -109,7 +109,7 @@ Every set has a manifest of the same shape. `pages.json` is the Hafs one and the
 | `pages[].page_number` | number | 1 to 604 |
 | `pages[].page_url` | string | absolute jsDelivr URL for that page |
 
-The `riwayat` block is the same six entries as [`riwayat.json`](riwayat.json). One entry looks like this, and the Hafs entry's `manifest` is `pages.json` itself:
+The `riwayat` block is the same six entries as [`riwayat.json`](riwayat.json). One entry looks like this; the Hafs entry is the same shape, with `pages.hafs.json` and `images/hafs`:
 
 ```json
 "riwayat_count": 6,
@@ -293,7 +293,7 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 
 **الموقع:** https://ahmedmohamedgaber.github.io/motakafi-mushaf/
 
-**ملف الروابط:** `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json` لحفص، ولكل رواية ملفها: `pages.warsh.json` و`pages.qalun.json` و`pages.shubah.json` و`pages.duri.json` و`pages.susi.json`. وملف `pages.json` نفسه فيه قائمة الروايات الستة كلها تحت `riwayat`، فمن يفتحه يجد كل الروايات ومساراتها.
+**ملف الروابط:** `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json` هو المدخل: فيه قائمة الروايات الستة كلها تحت `riwayat` وصفحات حفص، فمن يفتحه يجد كل الروايات ومساراتها. ولكل رواية ملفها بنفس النمط `pages.<slug>.json`: `pages.hafs.json` و`pages.warsh.json` و`pages.qalun.json` و`pages.shubah.json` و`pages.duri.json` و`pages.susi.json`، ولا استثناء لحفص.
 
 **نمط رابط الصفحة:**
 
