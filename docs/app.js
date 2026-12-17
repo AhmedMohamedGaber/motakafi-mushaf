@@ -1,5 +1,5 @@
 /* ==========================================================================
-   مصحف مُتكفّي — page behaviour
+   معتكفي — page behaviour
    Riwayat switching, live CDN preview, copy buttons, AR/EN switch.
    No dependencies.
    ========================================================================== */
@@ -73,7 +73,7 @@
   ];
 
   var I18N = {
-    'brand.name': 'Motakafi Mushaf',
+    'brand.name': 'Motakafi',
     'brand.tag': 'Quran pages on a free CDN',
     'nav.idea': 'The idea',
     'nav.riwayat': 'The riwayat',
@@ -172,8 +172,8 @@
   };
 
   var TITLES = {
-    ar: 'مصحف مُتكفّي — صور صفحات المصحف كاملة على شبكة مجانية',
-    en: 'Motakafi Mushaf — every Quran page, on a free CDN'
+    ar: 'معتكفي — صور صفحات المصحف كاملة على شبكة مجانية',
+    en: 'Motakafi — every Quran page, on a free CDN'
   };
 
   var TOAST = { ar: 'تم النسخ', en: 'Copied' };
