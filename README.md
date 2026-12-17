@@ -1,29 +1,101 @@
-# Quran Mushaf Page Images: 604 Madinah Mushaf Pages as WebP
+# Quran Mushaf Page Images
 
-**صور صفحات المصحف كاملة، ٦٠٤ صفحة بصيغة WebP، جاهزة للعرض من شبكة توصيل المحتوى.**
+[![jsDelivr](https://data.jsdelivr.com/v1/package/gh/AhmedMohamedGaber/motakafi-mushaf/badge)](https://www.jsdelivr.com/package/gh/AhmedMohamedGaber/motakafi-mushaf)
+[![pages](https://img.shields.io/badge/pages-604-2f7d4f.svg)](#image-specifications)
+[![format](https://img.shields.io/badge/format-WebP-1f6f8b.svg)](#image-specifications)
+[![size](https://img.shields.io/badge/654%C3%97960-px-5b4bb7.svg)](#image-specifications)
+[![manifest](https://img.shields.io/badge/manifest-pages.json-8a6d3b.svg)](#the-api-pagesjson)
 
-All 604 pages of the Madinah mushaf as page images, one WebP file per page, served straight from the jsDelivr CDN. No server to run, no API key, no build step: build the URL, put it in an `<img>`, and the page loads. `pages.json` lists every page URL if you would rather loop over a manifest.
+The complete Madinah mushaf as page images: all 604 pages of the Quran, one WebP file per page, 654 × 960, served from the jsDelivr CDN. There is no server to run and no API key to get. One JSON manifest lists every page URL, and a single URL pattern builds any page.
 
-This is a set of static image files for Quran apps, mushaf readers, hifz trackers, print previews and teaching tools. If you searched for Quran page images, mushaf page images, a Quran image API, or a free CDN for the Quran in WebP, this is what the repository holds.
+**Manifest (the API):** https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json
 
-| What | Where | Size |
+**Image URL pattern:** `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/{page}.webp`
+
+**Landing page:** https://ahmedmohamedgaber.github.io/motakafi-mushaf/
+
+| | | |
 | --- | --- | --- |
-| 604 mushaf page images | `images/001.webp` to `images/604.webp` | about 97 MB in total |
-| Page manifest (page number to CDN URL) | [`pages.json`](pages.json) | 84 KB |
+| ![Mushaf page 1, Al-Fatihah](https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/001.webp) | ![Mushaf page 2, the opening of Al-Baqarah](https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/002.webp) | ![Mushaf page 604, Al-Ikhlas, Al-Falaq and An-Nas](https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/604.webp) |
+| Page 1, Al-Fatihah | Page 2, the opening of Al-Baqarah | Page 604, Al-Ikhlas, Al-Falaq, An-Nas |
 
-- 654 × 960 px, WebP, 148 KB to 236 KB per page
-- CORS open, so the images work in `<img>`, `fetch`, canvas, React Native, Flutter and native apps
-- Free to load from the CDN for public projects
+---
 
-## The URL pattern
+## What it is
 
-One line covers the whole mushaf:
+A static image set for Quran apps, mushaf readers, hifz trackers, print previews and teaching tools. If you were looking for Quran page images, mushaf page images, a Quran image API or the Quran in WebP on a free CDN, this repository is that: image files plus a URL list, nothing to install.
+
+| | |
+| --- | --- |
+| 604 mushaf page images | `images/001.webp` to `images/604.webp`, 654 × 960 WebP |
+| Manifest | [`pages.json`](pages.json), 84 KB, page number to CDN URL |
+| Total size | about 97 MB of images |
+| Delivery | jsDelivr CDN, CORS open, browser cache 7 days |
+| Access | plain HTTPS GET, no key, no rate limit from this repository |
+
+---
+
+## The API: `pages.json`
+
+`pages.json` is the whole API. One GET returns every page number with its ready-made CDN URL, so a client never has to build a string.
+
+```bash
+curl https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json
+```
+
+```json
+{
+  "status": "success",
+  "total_pages": 604,
+  "pages": [
+    {
+      "page_number": 1,
+      "page_url": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/001.webp"
+    }
+  ]
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `status` | string | `"success"` when the manifest was generated correctly |
+| `total_pages` | number | always `604` |
+| `pages` | array | one entry per page, in mushaf page order |
+| `pages[].page_number` | number | 1 to 604 |
+| `pages[].page_url` | string | absolute jsDelivr URL for that page |
+
+Read it in a browser and preload the first two pages:
+
+```js
+const manifest = await fetch(
+  'https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json'
+).then((r) => r.json());
+
+for (const { page_url } of manifest.pages.slice(0, 2)) {
+  new Image().src = page_url;
+}
+```
+
+Read it in Python:
+
+```python
+import json, urllib.request
+
+url = "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json"
+manifest = json.load(urllib.request.urlopen(url))
+
+print(manifest["total_pages"], manifest["pages"][603]["page_url"])
+```
+
+---
+
+## Image URLs
+
+One pattern covers the mushaf. `{page}` is the page number from `001` to `604`, zero-padded to three digits.
 
 ```
 https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/{page}.webp
 ```
-
-`{page}` is the mushaf page number from `001` to `604`, zero-padded to three digits.
 
 | Page | URL |
 | --- | --- |
@@ -32,9 +104,11 @@ https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/{page}
 | 100 | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/100.webp` |
 | 604 | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/604.webp` |
 
-Page 1 is Al-Fatihah. Page 604 is the last page of the mushaf, holding Al-Ikhlas, Al-Falaq and An-Nas. Each image is a complete page as printed, with its own page number in the footer, so page order is the mushaf's page order and nothing else needs mapping.
+Page 1 is Al-Fatihah and page 604 is the last page of the mushaf. Every image is a full page as printed, with its own page number in the footer, so page order is the mushaf's page order and no other mapping is needed.
 
-## Usage examples
+---
+
+## Usage
 
 **HTML**
 
@@ -66,64 +140,30 @@ def page_url(n: int) -> str:
 print(page_url(604))
 ```
 
-**React Native, Flutter, Swift, Kotlin:** the same URL string. Pass it to `<Image source={{ uri }}>`, `Image.network(url)`, `AsyncImage` or an image loading library.
+**React Native, Flutter, Swift, Kotlin:** the same string. Pass it to `<Image source={{ uri }}>`, `Image.network(url)`, `AsyncImage` or your image loader.
 
-## The `pages.json` manifest
-
-`pages.json` lists every page with its ready-made CDN URL, so you never have to build the string yourself. It is also available over the CDN at `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json`.
-
-```json
-{
-  "status": "success",
-  "total_pages": 604,
-  "pages": [
-    {
-      "page_number": 1,
-      "page_url": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/001.webp"
-    }
-  ]
-}
-```
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `status` | string | `"success"` when the manifest was generated correctly |
-| `total_pages` | number | always `604` |
-| `pages` | array | one entry per page, in page order |
-| `pages[].page_number` | number | 1 to 604 |
-| `pages[].page_url` | string | absolute jsDelivr URL for that page |
-
-Reading it in a browser:
-
-```js
-const manifest = await fetch(
-  'https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json'
-).then((r) => r.json());
-
-// preload the first two pages before the reader asks for them
-for (const { page_url } of manifest.pages.slice(0, 2)) {
-  new Image().src = page_url;
-}
-```
+---
 
 ## Image specifications
 
 | Property | Value |
 | --- | --- |
-| Pages | 604 (complete mushaf) |
+| Pages | 604, the complete mushaf |
 | Format | WebP, lossy, with alpha channel |
 | Dimensions | 654 × 960 px, portrait |
 | File size | 148 KB to 236 KB per page, 165 KB average |
 | Total image size | about 97 MB |
 | File names | `001.webp` to `604.webp`, zero-padded to three digits |
-| Page 1 / page 604 | Al-Fatihah / Al-Ikhlas, Al-Falaq, An-Nas |
+| Page 1 and page 604 | Al-Fatihah, and Al-Ikhlas, Al-Falaq, An-Nas |
 | Layout | Madinah mushaf page: ornamental border, surah heading, verse markers, page number in the footer |
 
-GitHub reports the repository at about 102 MB, which includes git data on top of the 97 MB of images.
+GitHub reports the repository at about 102 MB, which counts git data on top of the 97 MB of images.
+
+---
 
 ## Caching and performance
 
-What the CDN returns for a page image, as measured on this repository:
+What the CDN returns for a page image, measured on this repository:
 
 ```
 HTTP/2 200
@@ -135,18 +175,18 @@ cross-origin-resource-policy: cross-origin
 accept-ranges: bytes
 ```
 
-What that means for you:
-
-- **Browser cache:** `max-age=604800` is 7 days, so a page a reader has already seen usually comes back without a network request.
-- **CDN cache:** `s-maxage=43200` is 12 hours at the jsDelivr edge, so repeat loads from your users land on a nearby edge node instead of GitHub.
+- **Browser cache:** `max-age=604800` is 7 days, so a page a reader has already opened usually returns without a request.
+- **Edge cache:** `s-maxage=43200` is 12 hours on the jsDelivr edge, so repeat loads land on a nearby node instead of GitHub.
 - **CORS:** `access-control-allow-origin: *` means `fetch`, `XMLHttpRequest` and canvas work from any origin, with no proxy.
-- **`@main` moves:** the URL above points at the branch. When the repository changes, jsDelivr re-fetches. If you need a frozen copy, pin the commit instead of the branch: replace `@main` with `@6b49875` and the same paths keep serving that exact revision.
-- **Load only what is shown:** a full mushaf is about 97 MB. Lazy-load images (`loading="lazy"` or your platform's equivalent), preload the next page or two, and do not fetch all 604 at once.
-- **Set `width` and `height`:** 654 × 960 keeps the layout stable while a page loads and avoids reflow when a reader turns the page.
+- **`@main` moves:** the URLs point at the branch. Pin a commit instead of the branch when you need a frozen copy: replace `@main` with `@6b49875` and the same paths keep serving that revision.
+- **Load what is shown:** a full mushaf is about 97 MB. Lazy-load images, preload the next page or two, and never fetch all 604 at once.
+- **Set `width` and `height`:** 654 × 960 keeps the layout stable while a page loads and prevents reflow when a reader turns the page.
 - **Ranges:** `accept-ranges: bytes` lets a client resume a partial download.
-- **Fallback:** `https://raw.githubusercontent.com/AhmedMohamedGaber/motakafi-mushaf/main/images/001.webp` serves the same file directly from GitHub, without a CDN in front of it.
+- **Fallback:** `https://raw.githubusercontent.com/AhmedMohamedGaber/motakafi-mushaf/main/images/001.webp` serves the same file straight from GitHub, with no CDN in front.
 
 jsDelivr is free for open source projects. For heavy commercial traffic, check jsDelivr's current usage terms, or mirror the images somewhere you control.
+
+---
 
 ## Source and attribution
 
@@ -154,25 +194,35 @@ The page scans are not made by this repository. They come from **quran.yousefhei
 
 If you use these images, keep that attribution with them, and check the source's own terms for your use case. If you hold the rights to the scans and want them removed or the attribution changed, open an issue and it will be handled.
 
+---
+
 ## License
 
 No ownership is claimed over the page images. They keep their original source, described above, and nothing in this repository grants a license over them.
 
-What is left besides the images is `pages.json` and this README: a list of URLs and the documentation for it. Copy and adapt those freely.
+What remains besides the images is `pages.json` and this README: a list of URLs and the documentation for it. Copy and adapt those freely.
+
+---
 
 ## Contributing
 
 Issues and pull requests are welcome for broken URLs, wrong page numbers, manifest errors, documentation fixes and usage examples. Please do not replace the page images with modified versions; they are meant to stay as the source published them.
 
+---
+
 <div dir="rtl">
 
 ## العربية
 
-### صور صفحات المصحف كاملة (٦٠٤ صفحة) بصيغة WebP
+### صور صفحات المصحف كاملة، ٦٠٤ صفحة بصيغة WebP
 
 هذا المستودع يحتوي على صور صفحات المصحف كاملة، ٦٠٤ صفحة، كل صفحة ملف WebP مستقل، جاهزة للعرض في المواقع والتطبيقات مباشرة من شبكة jsDelivr، مع ملف `pages.json` فيه روابط كل الصفحات.
 
-**نمط الرابط:**
+**ملف الروابط (واجهة الاستخدام):**
+
+`https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json`
+
+**نمط رابط الصفحة:**
 
 `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/{رقم الصفحة}.webp`
 
@@ -193,7 +243,7 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 - حجم الصفحة: من ١٤٨ إلى ٢٣٦ كيلوبايت، بمتوسط ١٦٥ كيلوبايت.
 - الحجم الكامل: نحو ٩٧ ميجابايت.
 - الصفحة ١ هي الفاتحة، والصفحة ٦٠٤ هي الإخلاص والفلق والناس.
-- الصور متاحة مع إعدادات CORS مفتوحة، فتعمل مع `fetch` وcanvas ومن أي نطاق.
+- الصور تعمل مع `fetch` وcanvas ومن أي نطاق، لأن إعدادات CORS مفتوحة.
 
 **المصدر:** صور الصفحات مصدرها quran.yousefheiba.com، وهذا المستودع يعيد نشرها فقط بصيغة WebP مع ملف روابط. حقوق الصور تعود إلى مصدرها الأصلي، ولا يدّعي هذا المستودع ملكيتها. يُرجى إبقاء الإشارة إلى المصدر عند الاستخدام.
 
