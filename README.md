@@ -46,6 +46,7 @@ Riwayat are published here, each in its own folder with its own manifest. Every 
 | Qalun 'an Nafi' | 604 | `images/qalun/` | [`pages.qalun.json`](pages.qalun.json) | `001.webp` to `604.webp` |
 | Shu'bah 'an Asim | 604 | `images/shubah/` | [`pages.shubah.json`](pages.shubah.json) | `001.webp` to `604.webp` |
 | Al-Duri 'an Abi 'Amr | 604 | `images/duri/` | [`pages.duri.json`](pages.duri.json) | `001.webp` to `604.webp` |
+| Al-Susi 'an Abi 'Amr | 604 | `images/susi/` | [`pages.susi.json`](pages.susi.json) | `001.webp` to `604.webp` |
 
 [`riwayat.json`](riwayat.json) lists both sets with their manifest and image base URL.
 
@@ -274,6 +275,8 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 **رواية شعبة عن عاصم:** أُضيفت أيضاً في المجلد `images/shubah/` مع ملف روابط `pages.shubah.json`، ومصدرها نسخة مجمع الملك فهد لطباعة المصحف الشريف برواية شعبة.
 
 **رواية الدوري عن أبي عمرو:** أُضيفت أيضاً في المجلد `images/duri/` مع ملف روابط `pages.duri.json`، ومصدرها نسخة مجمع الملك فهد لطباعة المصحف الشريف برواية الدوري.
+
+**رواية السوسي عن أبي عمرو:** أُضيفت أيضاً في المجلد `images/susi/` مع ملف روابط `pages.susi.json`، ومصدرها نسخة مجمع الملك فهد لطباعة المصحف الشريف برواية السوسي.
 
 **تنبيه:** رقم الصفحة في رواية ورش ليس هو رقم الصفحة في رواية حفص، لأن عدد الآيات يختلف بين الروايات، فرقم الصفحة لا يُنقل من رواية إلى أخرى. انقل السورة ورقم الآية، ثم ابحث عن الصفحة في ملف روابط تلك الرواية.
 

@@ -137,3 +137,32 @@ Mapping: `printed page = PDF page - 3`, read from the printed footer numbers at 
 The page numbers are Al-Duri page numbers, not Hafs page numbers; a page number means something only inside its own riwayah.
 
 Method and terms are the same as the Warsh set above: cut from the PDF's own embedded page images (about 288 dpi) with one fixed crop box shared by the whole set, resized with Lanczos to 654 × 960, encoded as WebP at quality 82, nothing added or retouched. Used under the Complex's stated usage rights; this repository claims no ownership of and grants no licence over it.
+
+---
+
+## Al-Susi 'an Abi 'Amr — `images/susi/`, `pages.susi.json`
+
+| | |
+| --- | --- |
+| Source | https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/sousi-1/sousi-1.pdf |
+| Publisher | King Fahd Glorious Qur'an Printing Complex (KFGQPC), Madinah |
+| Edition | KFGQPC Al-Susi mushaf, file `sousi-1.pdf` |
+| File size | 212,948,986 bytes |
+| SHA-256 | `265b50e718bedec3df1a9ece77480baeec22f73137fa3a01ab6efc071a65005a` |
+| Pages in the PDF | 624 |
+| Pages in this set | 604 |
+| Output | `images/susi/001.webp` to `604.webp`, 654 × 960, WebP lossy, quality 82 |
+
+This PDF is 624 pages, not 640: 604 Quran pages and 20 pages that are not Quran pages.
+
+| PDF pages | Content | In this set |
+| --- | --- | --- |
+| 1-3 | Front matter: title pages | No |
+| 4-607 | The mushaf, printed page 1 to page 604 | Yes — all 604 |
+| 608-624 | Back matter: notes on the edition, the juz and page index tables, certificate and blank pages | No |
+
+Mapping: `printed page = PDF page - 3`, read from the printed footer numbers at PDF pages 6, 100, 300, 600, 601 and 602, which print 3, 97, 297, 597, 598 and 599. PDF page 4 prints 1 and is Al-Fatihah; PDF page 607 prints 604 and carries Al-Ikhlas, Al-Falaq and An-Nas.
+
+The page numbers are Al-Susi page numbers, not Hafs page numbers; a page number means something only inside its own riwayah.
+
+Method and terms are the same as the Warsh set above: cut from the PDF's own embedded page images (about 288 dpi) with one fixed crop box shared by the whole set, resized with Lanczos to 654 × 960, encoded as WebP at quality 82, nothing added or retouched. Used under the Complex's stated usage rights; this repository claims no ownership of and grants no licence over it.
