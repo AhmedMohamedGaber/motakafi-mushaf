@@ -211,9 +211,7 @@ jsDelivr is free for open source projects. For heavy commercial traffic, check j
 
 ## Source and attribution
 
-The page scans are not made by this repository. They come from **quran.yousefheiba.com**, and this repository re-publishes them as WebP files plus a URL manifest so that apps can load them from a CDN. Credit for the mushaf images belongs to that source.
-
-If you use these images, keep that attribution with them, and check the source's own terms for your use case. If you hold the rights to the scans and want them removed or the attribution changed, open an issue and it will be handled.
+The mushaf pages come from the King Fahd Glorious Qur'an Printing Complex's Madinah editions. Each riwayah comes from its own file at the Complex, cropped to 654 × 960; the source URL, the edition and the PDF's SHA-256 for every set are recorded in [`PROVENANCE.md`](PROVENANCE.md).
 
 ---
 
@@ -266,7 +264,7 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 - الصفحة ١ هي الفاتحة، والصفحة ٦٠٤ هي الإخلاص والفلق والناس.
 - الصور تعمل مع `fetch` وcanvas ومن أي نطاق، لأن إعدادات CORS مفتوحة.
 
-**المصدر:** صور الصفحات مصدرها quran.yousefheiba.com، وهذا المستودع يعيد نشرها فقط بصيغة WebP مع ملف روابط. حقوق الصور تعود إلى مصدرها الأصلي، ولا يدّعي هذا المستودع ملكيتها. يُرجى إبقاء الإشارة إلى المصدر عند الاستخدام.
+**المصدر:** صور المصحف من إصدارات مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة، وكل رواية مأخوذة من ملفها الخاص في المجمع ومقصوصة إلى ٦٥٤ × ٩٦٠، وتفاصيل المصدر والطبعة وبصمة الملف في `PROVENANCE.md`.
 
 **رواية ورش عن نافع:** أُضيفت أيضاً في المجلد `images/warsh/` مع ملف روابط `pages.warsh.json`، ومصدرها نسخة مجمع الملك فهد لطباعة المصحف الشريف برواية ورش، والتفاصيل في `PROVENANCE.md`.
 
