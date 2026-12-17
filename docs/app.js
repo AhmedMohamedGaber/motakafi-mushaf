@@ -14,7 +14,7 @@
       slug: 'hafs',
       ar: 'حفص عن عاصم',
       en: "Hafs 'an Asim",
-      manifest: CDN + '/pages.json',
+      manifest: CDN + '/pages.hafs.json',
       base: CDN + '/images/hafs',
       total: 604,
       descAr: 'الرواية الأشهر في العالم الإسلامي، وهي رواية مصحف المدينة المنورة كما طُبع في المجمع. ٦٠٤ صفحة.',
