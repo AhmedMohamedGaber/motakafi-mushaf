@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "count": 4,
+  "count": 5,
   "riwayat": [
     {
       "slug": "hafs",
@@ -33,6 +33,14 @@
       "total_pages": 604,
       "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.shubah.json",
       "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/shubah"
+    },
+    {
+      "slug": "duri",
+      "name": "Al-Duri 'an Abi 'Amr",
+      "name_ar": "الدوري عن أبي عمرو",
+      "total_pages": 604,
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.duri.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/duri"
     }
   ]
 }
