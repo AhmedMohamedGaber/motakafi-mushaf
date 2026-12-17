@@ -50,3 +50,32 @@ The statement is published by the Complex at <https://qurancomplex.gov.sa>. It i
 ### No rights claimed
 
 This repository claims no ownership of and grants no licence over these images. They remain the Complex's edition, and are re-published here as WebP files plus a URL manifest so that apps can load them from a CDN. Anyone using them is bound by the Complex's terms, summarised above. The credit for the mushaf belongs to the King Fahd Glorious Qur'an Printing Complex.
+
+---
+
+## Qalun 'an Nafi' — `images/qalun/`, `pages.qalun.json`
+
+| | |
+| --- | --- |
+| Source | https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/qaloun-1/qaloun-1.pdf |
+| Publisher | King Fahd Glorious Qur'an Printing Complex (KFGQPC), Madinah |
+| Edition | KFGQPC Qalun mushaf, file `qaloun-1.pdf` |
+| File size | 242,085,976 bytes |
+| SHA-256 | `57386a907a400bbad0cbc16002acb314db08350b5c5aabd43a6362085fb306cc` |
+| Pages in the PDF | 640 |
+| Pages in this set | 604 |
+| Output | `images/qalun/001.webp` to `604.webp`, 654 × 960, WebP lossy, quality 82 |
+
+The PDF is 640 pages; 604 are Quran pages and 36 are not.
+
+| PDF pages | Content | In this set |
+| --- | --- | --- |
+| 1-3 | Front matter: title pages | No |
+| 4-607 | The mushaf, printed page 1 to page 604 | Yes — all 604 |
+| 608-640 | Back matter: notes on the edition, the juz and page index tables, certificate and blank pages | No |
+
+Mapping: `printed page = PDF page - 3`, read from the printed footer numbers at PDF pages 6, 100, 300 and 607, which print 3, 97, 297 and 604. PDF page 4 prints 1 and is Al-Fatihah; PDF page 607 prints 604 and carries Al-Ikhlas, Al-Falaq and An-Nas.
+
+The page numbers are Qalun page numbers, not Hafs page numbers; a page number means something only inside its own riwayah.
+
+Method and terms are the same as the Warsh set above: cut from the PDF's own embedded page images (about 288 dpi) with one fixed crop box shared by the whole set, resized with Lanczos to 654 × 960, encoded as WebP at quality 82, nothing added or retouched. It is used under the Complex's stated usage rights, and this repository claims no ownership of and grants no licence over it.

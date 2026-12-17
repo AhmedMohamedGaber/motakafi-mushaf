@@ -37,12 +37,13 @@ A static image set for Quran apps, mushaf readers, hifz trackers, print previews
 
 ## Riwayat in this repository
 
-Two riwayat are published here, each in its own folder with its own manifest. Every set is 654 × 960 WebP, one file per page, named `001.webp` up to the set's last page.
+Riwayat are published here, each in its own folder with its own manifest. Every set is 654 × 960 WebP, one file per page, named `001.webp` up to the set's last page.
 
 | Riwayah | Pages | Images | Manifest | Files |
 | --- | --- | --- | --- | --- |
 | Hafs 'an Asim | 604 | `images/` | [`pages.json`](pages.json) | `001.webp` to `604.webp` |
 | Warsh 'an Nafi' | 604 | `images/warsh/` | [`pages.warsh.json`](pages.warsh.json) | `001.webp` to `604.webp` |
+| Qalun 'an Nafi' | 604 | `images/qalun/` | [`pages.qalun.json`](pages.qalun.json) | `001.webp` to `604.webp` |
 
 [`riwayat.json`](riwayat.json) lists both sets with their manifest and image base URL.
 
@@ -265,6 +266,8 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 **المصدر:** صور الصفحات مصدرها quran.yousefheiba.com، وهذا المستودع يعيد نشرها فقط بصيغة WebP مع ملف روابط. حقوق الصور تعود إلى مصدرها الأصلي، ولا يدّعي هذا المستودع ملكيتها. يُرجى إبقاء الإشارة إلى المصدر عند الاستخدام.
 
 **رواية ورش عن نافع:** أُضيفت أيضاً في المجلد `images/warsh/` مع ملف روابط `pages.warsh.json`، ومصدرها نسخة مجمع الملك فهد لطباعة المصحف الشريف برواية ورش، والتفاصيل في `PROVENANCE.md`.
+
+**رواية قالون عن نافع:** أُضيفت أيضاً في المجلد `images/qalun/` مع ملف روابط `pages.qalun.json`، ومصدرها نسخة مجمع الملك فهد لطباعة المصحف الشريف برواية قالون.
 
 **تنبيه:** رقم الصفحة في رواية ورش ليس هو رقم الصفحة في رواية حفص، لأن عدد الآيات يختلف بين الروايات، فرقم الصفحة لا يُنقل من رواية إلى أخرى. انقل السورة ورقم الآية، ثم ابحث عن الصفحة في ملف روابط تلك الرواية.
 

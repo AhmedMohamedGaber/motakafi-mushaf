@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "count": 2,
+  "count": 3,
   "riwayat": [
     {
       "slug": "hafs",
@@ -17,6 +17,14 @@
       "total_pages": 604,
       "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.warsh.json",
       "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/warsh"
+    },
+    {
+      "slug": "qalun",
+      "name": "Qalun 'an Nafi'",
+      "name_ar": "قالون عن نافع",
+      "total_pages": 604,
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.qalun.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/qalun"
     }
   ]
 }
