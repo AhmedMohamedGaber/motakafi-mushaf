@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" alt="معتكفي" width="240"></p>
+
 # Quran Mushaf Page Images
 
 [![CDN: jsDelivr](https://img.shields.io/badge/CDN-jsDelivr-e8752a.svg)](https://www.jsdelivr.com/package/gh/AhmedMohamedGaber/motakafi-mushaf)
