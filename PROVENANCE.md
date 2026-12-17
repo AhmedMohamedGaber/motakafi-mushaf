@@ -79,3 +79,32 @@ Mapping: `printed page = PDF page - 3`, read from the printed footer numbers at 
 The page numbers are Qalun page numbers, not Hafs page numbers; a page number means something only inside its own riwayah.
 
 Method and terms are the same as the Warsh set above: cut from the PDF's own embedded page images (about 288 dpi) with one fixed crop box shared by the whole set, resized with Lanczos to 654 × 960, encoded as WebP at quality 82, nothing added or retouched. It is used under the Complex's stated usage rights, and this repository claims no ownership of and grants no licence over it.
+
+---
+
+## Shu'bah 'an Asim — `images/shubah/`, `pages.shubah.json`
+
+| | |
+| --- | --- |
+| Source | https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/shuba-1/shuba-1.pdf |
+| Publisher | King Fahd Glorious Qur'an Printing Complex (KFGQPC), Madinah |
+| Edition | KFGQPC Shu'bah mushaf, file `shuba-1.pdf` |
+| File size | 231,035,551 bytes |
+| SHA-256 | `51cc438eb199ee3fa379dbd1ca35b4abcf2d1a4ad778f52dfdcdc9df1a564d05` |
+| Pages in the PDF | 640 |
+| Pages in this set | 604 |
+| Output | `images/shubah/001.webp` to `604.webp`, 654 × 960, WebP lossy, quality 82 |
+
+The PDF is 640 pages; 604 are Quran pages and 36 are not.
+
+| PDF pages | Content | In this set |
+| --- | --- | --- |
+| 1-3 | Front matter: title pages | No |
+| 4-607 | The mushaf, printed page 1 to page 604 | Yes — all 604 |
+| 608-640 | Back matter: notes on the edition, the juz and page index tables, certificate and blank pages | No |
+
+Mapping: `printed page = PDF page - 3`, read from the printed footer numbers at PDF pages 6, 100, 300 and 607, which print 3, 97, 297 and 604. PDF page 4 prints 1 and is Al-Fatihah; PDF page 607 prints 604 and carries Al-Ikhlas, Al-Falaq and An-Nas.
+
+The page numbers are Shu'bah page numbers, not Hafs page numbers; a page number means something only inside its own riwayah.
+
+Method and terms are the same as the Warsh set above: cut from the PDF's own embedded page images (about 288 dpi) with one fixed crop box shared by the whole set, resized with Lanczos to 654 × 960, encoded as WebP at quality 82, nothing added or retouched. Used under the Complex's stated usage rights; this repository claims no ownership of and grants no licence over it.

@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "count": 3,
+  "count": 4,
   "riwayat": [
     {
       "slug": "hafs",
@@ -25,6 +25,14 @@
       "total_pages": 604,
       "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.qalun.json",
       "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/qalun"
+    },
+    {
+      "slug": "shubah",
+      "name": "Shu'bah 'an Asim",
+      "name_ar": "شعبة عن عاصم",
+      "total_pages": 604,
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.shubah.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/shubah"
     }
   ]
 }
