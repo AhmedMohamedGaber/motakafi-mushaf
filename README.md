@@ -1,6 +1,6 @@
 # Quran Mushaf Page Images
 
-[![jsDelivr](https://data.jsdelivr.com/v1/package/gh/AhmedMohamedGaber/motakafi-mushaf/badge)](https://www.jsdelivr.com/package/gh/AhmedMohamedGaber/motakafi-mushaf)
+[![CDN: jsDelivr](https://img.shields.io/badge/CDN-jsDelivr-e8752a.svg)](https://www.jsdelivr.com/package/gh/AhmedMohamedGaber/motakafi-mushaf)
 [![pages](https://img.shields.io/badge/pages-604-2f7d4f.svg)](#image-specifications)
 [![format](https://img.shields.io/badge/format-WebP-1f6f8b.svg)](#image-specifications)
 [![size](https://img.shields.io/badge/654%C3%97960-px-5b4bb7.svg)](#image-specifications)
