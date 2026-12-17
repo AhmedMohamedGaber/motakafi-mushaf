@@ -615,7 +615,7 @@ table.fields td:first-child { white-space: nowrap; }
   .tab { white-space: nowrap; padding-inline: 11px; }
   .page-frame-live { max-width: 290px; }
   .foot-links { margin-inline-start: 0; gap: 14px; }
-  .foot-logo { width: 92px; }
+  .foot-logo { width: 132px; }
   .code-head { padding: 7px 8px; gap: 6px; align-items: flex-start; }
   .code-tabs { flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
   .copy-btn-text { flex: none; width: 32px; height: 32px; padding: 0; }
