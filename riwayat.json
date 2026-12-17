@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "count": 2,
+  "riwayat": [
+    {
+      "slug": "hafs",
+      "name": "Hafs 'an Asim",
+      "name_ar": "حفص عن عاصم",
+      "total_pages": 604,
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images"
+    },
+    {
+      "slug": "warsh",
+      "name": "Warsh 'an Nafi'",
+      "name_ar": "ورش عن نافع",
+      "total_pages": 604,
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.warsh.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/warsh"
+    }
+  ]
+}

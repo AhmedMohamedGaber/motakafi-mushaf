@@ -29,9 +29,26 @@ A static image set for Quran apps, mushaf readers, hifz trackers, print previews
 | --- | --- |
 | 604 mushaf page images | `images/001.webp` to `images/604.webp`, 654 × 960 WebP |
 | Manifest | [`pages.json`](pages.json), 84 KB, page number to CDN URL |
-| Total size | about 97 MB of images |
+| Total size | about 172 MB of images: 97 MB Hafs, 75 MB Warsh |
 | Delivery | jsDelivr CDN, CORS open, browser cache 7 days |
 | Access | plain HTTPS GET, no key, no rate limit from this repository |
+
+---
+
+## Riwayat in this repository
+
+Two riwayat are published here, each in its own folder with its own manifest. Every set is 654 × 960 WebP, one file per page, named `001.webp` up to the set's last page.
+
+| Riwayah | Pages | Images | Manifest | Files |
+| --- | --- | --- | --- | --- |
+| Hafs 'an Asim | 604 | `images/` | [`pages.json`](pages.json) | `001.webp` to `604.webp` |
+| Warsh 'an Nafi' | 604 | `images/warsh/` | [`pages.warsh.json`](pages.warsh.json) | `001.webp` to `604.webp` |
+
+[`riwayat.json`](riwayat.json) lists both sets with their manifest and image base URL.
+
+**A page number does not carry across riwayat.** Page 100 in Warsh is not page 100 in Hafs: the two divide the text into pages differently, because their ayah counts differ. A page number means something only inside its own set, so never take a page number from one riwayah and use it in another. Carry the surah and ayah, and look the page up in that riwayah's own manifest.
+
+The Warsh pages come from the King Fahd Glorious Qur'an Printing Complex's own Warsh edition. [`PROVENANCE.md`](PROVENANCE.md) records the source, the edition, the licence basis and the PDF's SHA-256.
 
 ---
 
@@ -152,12 +169,12 @@ print(page_url(604))
 | Format | WebP, lossy, with alpha channel |
 | Dimensions | 654 × 960 px, portrait |
 | File size | 148 KB to 236 KB per page, 165 KB average |
-| Total image size | about 97 MB |
+| Total image size | about 97 MB for the Hafs set, 75 MB for the Warsh set |
 | File names | `001.webp` to `604.webp`, zero-padded to three digits |
 | Page 1 and page 604 | Al-Fatihah, and Al-Ikhlas, Al-Falaq, An-Nas |
 | Layout | Madinah mushaf page: ornamental border, surah heading, verse markers, page number in the footer |
 
-GitHub reports the repository at about 102 MB, which counts git data on top of the 97 MB of images.
+GitHub reports the repository at about 102 MB for the Hafs set alone, which counts git data on top of the 97 MB of images; the Warsh set adds its own 75 MB of images and the git objects for them.
 
 ---
 
@@ -246,5 +263,9 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 - الصور تعمل مع `fetch` وcanvas ومن أي نطاق، لأن إعدادات CORS مفتوحة.
 
 **المصدر:** صور الصفحات مصدرها quran.yousefheiba.com، وهذا المستودع يعيد نشرها فقط بصيغة WebP مع ملف روابط. حقوق الصور تعود إلى مصدرها الأصلي، ولا يدّعي هذا المستودع ملكيتها. يُرجى إبقاء الإشارة إلى المصدر عند الاستخدام.
+
+**رواية ورش عن نافع:** أُضيفت أيضاً في المجلد `images/warsh/` مع ملف روابط `pages.warsh.json`، ومصدرها نسخة مجمع الملك فهد لطباعة المصحف الشريف برواية ورش، والتفاصيل في `PROVENANCE.md`.
+
+**تنبيه:** رقم الصفحة في رواية ورش ليس هو رقم الصفحة في رواية حفص، لأن عدد الآيات يختلف بين الروايات، فرقم الصفحة لا يُنقل من رواية إلى أخرى. انقل السورة ورقم الآية، ثم ابحث عن الصفحة في ملف روابط تلك الرواية.
 
 </div>
