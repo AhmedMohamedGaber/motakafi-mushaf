@@ -97,6 +97,7 @@ code { font-family: var(--font-mono); font-size: .88em; unicode-bidi: isolate; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); flex: none; }
 .brand:hover { text-decoration: none; }
 .brand-mark { color: var(--green); display: flex; }
+.brand-mark img { display: block; border-radius: 8px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
 .brand-text strong { font-family: var(--font-display); font-size: 1.24rem; font-weight: 700; letter-spacing: 0; }
 .brand-text small { font-size: .7rem; color: var(--ink-3); letter-spacing: .01em; }
@@ -555,6 +556,7 @@ table.fields td:first-child { white-space: nowrap; }
   font-size: .82rem; color: var(--ink-3);
 }
 .foot-brand { display: flex; flex-direction: column; line-height: 1.4; }
+.foot-logo { width: 112px; height: auto; margin-block-end: 8px; }
 .foot-brand strong { font-family: var(--font-display); font-size: 1.05rem; color: var(--green-deep); }
 .foot-links { display: flex; gap: 18px; flex-wrap: wrap; margin-inline-start: auto; }
 .foot-links a { color: var(--ink-2); }
@@ -613,6 +615,7 @@ table.fields td:first-child { white-space: nowrap; }
   .tab { white-space: nowrap; padding-inline: 11px; }
   .page-frame-live { max-width: 290px; }
   .foot-links { margin-inline-start: 0; gap: 14px; }
+  .foot-logo { width: 92px; }
   .code-head { padding: 7px 8px; gap: 6px; align-items: flex-start; }
   .code-tabs { flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
   .copy-btn-text { flex: none; width: 32px; height: 32px; padding: 0; }
