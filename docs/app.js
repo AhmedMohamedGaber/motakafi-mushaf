@@ -15,7 +15,7 @@
       ar: 'حفص عن عاصم',
       en: "Hafs 'an Asim",
       manifest: CDN + '/pages.json',
-      base: CDN + '/images',
+      base: CDN + '/images/hafs',
       total: 604,
       descAr: 'الرواية الأشهر في العالم الإسلامي، وهي رواية مصحف المدينة المنورة كما طُبع في المجمع. ٦٠٤ صفحة.',
       descEn: 'The most widely read riwayah, and the one printed in the Madinah mushaf. 604 pages.'
@@ -49,6 +49,26 @@
       total: 604,
       descAr: 'رواية شعبة عن عاصم، من نسخة المجمع، بمقاس 654×960 نفسه.',
       descEn: "Shu'bah's transmission from Asim, from the Complex's edition, at the same 654x960."
+    },
+    {
+      slug: 'duri',
+      ar: 'الدوري عن أبي عمرو',
+      en: "Al-Duri 'an Abi 'Amr",
+      manifest: CDN + '/pages.duri.json',
+      base: CDN + '/images/duri',
+      total: 604,
+      descAr: 'إحدى روايتَي أبي عمرو بن العلاء، من نسخة المجمع، وبالمقاس نفسه 654×960.',
+      descEn: "One of the two transmissions from Abu 'Amr ibn al-'Ala', from the Complex's edition, at the same 654x960."
+    },
+    {
+      slug: 'susi',
+      ar: 'السوسي عن أبي عمرو',
+      en: "Al-Susi 'an Abi 'Amr",
+      manifest: CDN + '/pages.susi.json',
+      base: CDN + '/images/susi',
+      total: 604,
+      descAr: 'الرواية الثانية عن أبي عمرو، من نسخة المجمع، وبالمقاس نفسه 654×960.',
+      descEn: "The other transmission from Abu 'Amr, from the Complex's edition, at the same 654x960."
     }
   ];
 
@@ -88,7 +108,7 @@
     'idea.uses': 'Used in Quran apps, mushaf readers, hifz trackers, print previews and teaching tools.',
 
     'riwayat.eyebrow': 'The riwayat',
-    'riwayat.title': 'Four riwayat, each with its own pages and manifest.',
+    'riwayat.title': 'Six riwayat, each with its own pages and manifest.',
     'riwayat.lede': 'Every set is 604 pages at 654×960, one file per page from 001.webp to the end of the set, with its own manifest. The preview below loads the real page from the CDN.',
     'riwayat.tabsAria': 'Riwayat',
     'rw.prev': 'Previous page',
@@ -106,7 +126,7 @@
     'start.lede': 'Copy the manifest if you want the page list ready-made, or follow the URL pattern if you know the page number. The links below follow the riwayah selected above.',
     'start.manifestLabel': 'Manifest (the API)',
     'start.patternLabel': 'Image URL pattern',
-    'start.patternHint': '<code>{page}</code> is the page number, zero-padded to three digits, from <code>001</code> to <code>604</code>.',
+    'start.patternHint': '<code>{page}</code> is the page number, zero-padded to three digits, from <code>001</code> to <code>604</code>. Each riwayah has its own folder under <code>images/</code>: hafs, warsh, qalun, shubah, duri, susi.',
     'start.codeAria': 'Code examples',
     'start.copyCode': 'Copy the code',
     'start.copy': 'Copy',
@@ -133,25 +153,17 @@
     'cache.s4': 'The URL follows the branch, so it changes with it. Pin a commit when you need a frozen copy: replace <code>@main</code> with the commit hash.',
     'cache.s5': 'Set <code>width</code> and <code>height</code> on the tag so the layout holds before the image arrives and the text does not jump when a reader turns the page.',
     'cache.s6': 'The full mushaf is about this size. Use <code>loading="lazy"</code>, preload only the next page or two, and never fetch all 604 at once.',
-    'cache.fallback': 'Direct fallback when you need it: <code class="mono" dir="ltr">raw.githubusercontent.com/AhmedMohamedGaber/motakafi-mushaf/main/images/001.webp</code> serves the same file straight from GitHub, with no CDN in front.',
+    'cache.fallback': 'Direct fallback when you need it: <code class="mono" dir="ltr">raw.githubusercontent.com/AhmedMohamedGaber/motakafi-mushaf/main/images/hafs/001.webp</code> serves the same file straight from GitHub, with no CDN in front.',
     'cache.terms': "jsDelivr is free for open source projects. For heavy commercial traffic, check jsDelivr's current terms or mirror the images somewhere you control.",
 
-    'credit.eyebrow': 'Source and rights',
-    'credit.title': "The images are not this repository's work.",
-    'credit.lede': 'This repository re-publishes the pages as WebP with a URL manifest, and keeps the credit to their owners visible everywhere.',
-    'credit.hafsT': 'The Hafs pages',
-    'credit.hafsD': 'Their source is quran.yousefheiba.com, and this repository re-publishes them as WebP files with a URL manifest. The images belong to their source, and the credit should stay with them.',
-    'credit.kfgqpcT': "Warsh, Qalun and Shu'bah",
-    'credit.kfgqpcD': 'Taken from the King Fahd Glorious Qur\'an Printing Complex editions in Madinah, each riwayah from its own file, cropped and sized at 654×960. Every edition and checksum is recorded in the provenance file.',
-    'credit.licence': "The Complex publishes its digital mushaf for free use in personal, official, digital publishing, website and app work, and reserves one right: printing mushafs inside Saudi Arabia outside the Complex, and importing them for commercial sale. This repository uses the pages digitally only.",
-    'credit.noClaim': 'This repository claims no ownership of the images and grants no licence over them. Anyone using them is bound by the Complex\'s terms, documented in full in <a href="https://github.com/AhmedMohamedGaber/motakafi-mushaf/blob/main/PROVENANCE.md" target="_blank" rel="noopener">PROVENANCE.md</a>.',
+    'credit.eyebrow': 'Source',
+    'credit.kfgqpcD': 'The mushaf pages come from the King Fahd Glorious Qur\'an Printing Complex editions in Madinah: every riwayah from its own file at the Complex, cropped and sized at 654×960. Each edition and its hash are recorded in <a href="https://github.com/AhmedMohamedGaber/motakafi-mushaf/blob/main/PROVENANCE.md" target="_blank" rel="noopener">PROVENANCE.md</a>.',
 
     'foot.tag': 'Quran page images, on a free CDN.',
     'foot.repo': 'Repository',
     'foot.manifest': 'Manifest',
     'foot.readme': 'README',
-    'foot.issues': 'Issues',
-    'foot.note': 'No ownership of the images, and no licence granted over them.'
+    'foot.issues': 'Issues'
   };
 
   var TABLE_LABELS = {
