@@ -627,8 +627,10 @@ table.fields td:first-child { white-space: nowrap; }
   .tab { white-space: nowrap; padding-inline: 12px; }
   .page-frame-live { max-width: 290px; }
   .foot-links { margin-inline-start: 0; gap: 14px; }
-  .code-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .code-tabs::-webkit-scrollbar { display: none; }
+  .code-head { padding: 7px 8px; gap: 6px; align-items: flex-start; }
+  .code-tabs { flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
+  .copy-btn-text { flex: none; width: 32px; height: 32px; padding: 0; }
+  .copy-btn-text span { display: none; }
   pre.code { font-size: .74rem; padding: 16px; }
 
   /* stacked table */
