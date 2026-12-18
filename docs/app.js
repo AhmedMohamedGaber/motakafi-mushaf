@@ -6,8 +6,7 @@
 (function () {
   'use strict';
 
-  var CDN = 'https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1';
-  var RAW = 'https://raw.githubusercontent.com/AhmedMohamedGaber/motakafi-mushaf/main';
+  var CDN = 'https://motakafi-mushaf.pages.dev';
 
   var RIWAYAT = [
     {
@@ -85,7 +84,7 @@
 
     'hero.eyebrow': 'The Madinah mushaf · page images ready to publish',
     'hero.title': 'The whole mushaf, page by page, on a free CDN.',
-    'hero.sub': 'All 604 pages of the Madinah mushaf, one WebP file per page at 654×960, served from jsDelivr. No server to run, no API key to request, no account to create. One manifest lists every page, and one URL pattern builds any page.',
+    'hero.sub': 'All 604 pages of the Madinah mushaf, one WebP file per page at 654×960, served from Cloudflare Pages. No server to run, no API key to request, no account to create. One manifest lists every page, and one URL pattern builds any page.',
     'hero.cta1': 'Start with code',
     'hero.cta2': 'Browse the riwayat',
     'hero.f1': 'Pages',
@@ -98,7 +97,7 @@
 
     'idea.eyebrow': 'The idea',
     'idea.title': 'Images, a manifest, and nothing else.',
-    'idea.lede': 'Nothing to install and no service to run. The repository holds the images, GitHub Pages holds this site, and jsDelivr serves the files from a node near your reader.',
+    'idea.lede': 'Nothing to install and no service to run. The repository holds the images, GitHub Pages holds this site, and Cloudflare Pages serves the images from the project account.',
     'idea.c1t': 'No server',
     'idea.c1d': 'Every page is a static file. No database, no backend, no response time that degrades as usage grows.',
     'idea.c2t': 'No key',
@@ -141,20 +140,19 @@
     'manifest.f.total': 'Number of pages in the set, 604',
     'manifest.f.pages': 'One entry per page, in mushaf page order',
     'manifest.f.num': 'Page number from 1 to 604',
-    'manifest.f.url': 'Absolute jsDelivr URL for that page',
+    'manifest.f.url': 'Absolute URL for that page on the host',
     'manifest.sample': 'Excerpt from the file',
 
     'cache.eyebrow': 'Caching and performance',
     'cache.title': 'What the network actually returns.',
     'cache.lede': 'These are the headers measured on this repository, and what they mean when you build a mushaf reader.',
-    'cache.s1': 'Seven days in the browser cache. A page a reader has already opened comes back from their device with no request.',
-    'cache.s2': 'Twelve hours on the nearest jsDelivr node, so the request does not reach GitHub every time.',
+    'cache.s1': 'The browser revalidates each image on every view, and an unchanged file comes back as a small 304 instead of the whole page, so a page is never downloaded twice for the same reader.',
+    'cache.s2': 'Range requests are not supported: the host returns the whole file, so do not plan on resumable partial downloads of a single page.',
     'cache.s3': 'fetch, XMLHttpRequest and canvas work from any origin, with no proxy and no extra header.',
-    'cache.s4': '@v1 is a tag, so these URLs keep serving the same bytes. @main follows the branch, and jsDelivr can serve a branch URL up to 12 hours behind. Pin a commit hash instead of the tag when you need one exact revision.',
+    'cache.s4': 'Images and manifests come from the same origin, so there is no CORS preflight for the JSON and no second connection.',
     'cache.s5': 'Set <code>width</code> and <code>height</code> on the tag so the layout holds before the image arrives and the text does not jump when a reader turns the page.',
     'cache.s6': 'The full mushaf is about this size. Use <code>loading="lazy"</code>, preload only the next page or two, and never fetch all 604 at once.',
-    'cache.fallback': 'Direct fallback when you need it: <code class="mono" dir="ltr">raw.githubusercontent.com/AhmedMohamedGaber/motakafi-mushaf/main/images/hafs/001.webp</code> serves the same file straight from GitHub, with no CDN in front.',
-    'cache.terms': "jsDelivr is free for open source projects. For heavy commercial traffic, check jsDelivr's current terms or mirror the images somewhere you control.",
+    'cache.terms': "The images are served from Cloudflare Pages on the project's own account, with no third-party CDN and no second source in the path.",
 
     'credit.eyebrow': 'Source',
     'credit.kfgqpcD': 'The mushaf pages come from the King Fahd Glorious Qur\'an Printing Complex editions in Madinah: every riwayah from its own file at the Complex, cropped and sized at 654×960. Each edition and its hash are recorded in <a href="https://github.com/AhmedMohamedGaber/motakafi-mushaf/blob/main/PROVENANCE.md" target="_blank" rel="noopener">PROVENANCE.md</a>.',
@@ -545,11 +543,6 @@
         frame.classList.remove('is-loading', 'is-error');
       });
       img.addEventListener('error', function () {
-        var currentSrc = img.getAttribute('src') || '';
-        if (currentSrc.indexOf(CDN) === 0) {
-          img.setAttribute('src', RAW + currentSrc.slice(CDN.length));
-          return;
-        }
         frame.classList.remove('is-loading');
         frame.classList.add('is-error');
       });
