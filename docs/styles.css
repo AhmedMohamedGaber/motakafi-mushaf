@@ -330,6 +330,8 @@ html[lang="en"] .tab-ar { display: none; }
   margin-block-start: 20px;
   direction: ltr;
 }
+html[dir="rtl"] .page-controls { direction: rtl; }
+html[dir="rtl"] .page-controls .step svg { transform: scaleX(-1); }
 .step {
   display: inline-flex; align-items: center; justify-content: center;
   width: 40px; height: 40px; border-radius: 10px;
