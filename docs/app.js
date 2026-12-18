@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var CDN = 'https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main';
+  var CDN = 'https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1';
   var RAW = 'https://raw.githubusercontent.com/AhmedMohamedGaber/motakafi-mushaf/main';
 
   var RIWAYAT = [
@@ -150,7 +150,7 @@
     'cache.s1': 'Seven days in the browser cache. A page a reader has already opened comes back from their device with no request.',
     'cache.s2': 'Twelve hours on the nearest jsDelivr node, so the request does not reach GitHub every time.',
     'cache.s3': 'fetch, XMLHttpRequest and canvas work from any origin, with no proxy and no extra header.',
-    'cache.s4': 'The URL follows the branch, so it changes with it. Pin a commit when you need a frozen copy: replace <code>@main</code> with the commit hash.',
+    'cache.s4': '@v1 is a tag, so these URLs keep serving the same bytes. @main follows the branch, and jsDelivr can serve a branch URL up to 12 hours behind. Pin a commit hash instead of the tag when you need one exact revision.',
     'cache.s5': 'Set <code>width</code> and <code>height</code> on the tag so the layout holds before the image arrives and the text does not jump when a reader turns the page.',
     'cache.s6': 'The full mushaf is about this size. Use <code>loading="lazy"</code>, preload only the next page or two, and never fetch all 604 at once.',
     'cache.fallback': 'Direct fallback when you need it: <code class="mono" dir="ltr">raw.githubusercontent.com/AhmedMohamedGaber/motakafi-mushaf/main/images/hafs/001.webp</code> serves the same file straight from GitHub, with no CDN in front.',
