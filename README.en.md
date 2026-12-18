@@ -1,4 +1,4 @@
-<p align="center"><a href="README.md"><kbd>العربية</kbd></a> &nbsp; <kbd>English</kbd></p>
+<p align="center" dir="ltr"><a href="README.md"><kbd>العربية</kbd></a> &nbsp; <kbd>English</kbd></p>
 
 <p align="center"><a href="https://ahmedmohamedgaber.github.io/motakafi-mushaf/"><img src="docs/logo.png" alt="معتكفي" width="260"></a></p>
 

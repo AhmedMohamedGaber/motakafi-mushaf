@@ -1,4 +1,4 @@
-<p align="center"><kbd>العربية</kbd> &nbsp; <a href="README.en.md"><kbd>English</kbd></a></p>
+<p align="center" dir="ltr"><kbd>العربية</kbd> &nbsp; <a href="README.en.md"><kbd>English</kbd></a></p>
 
 <div dir="rtl">
 
