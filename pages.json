@@ -8,48 +8,48 @@
       "name": "Hafs 'an Asim",
       "name_ar": "حفص عن عاصم",
       "total_pages": 604,
-      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.hafs.json",
-      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs"
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/pages.hafs.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/hafs"
     },
     {
       "slug": "warsh",
       "name": "Warsh 'an Nafi'",
       "name_ar": "ورش عن نافع",
       "total_pages": 604,
-      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.warsh.json",
-      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/warsh"
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/pages.warsh.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/warsh"
     },
     {
       "slug": "qalun",
       "name": "Qalun 'an Nafi'",
       "name_ar": "قالون عن نافع",
       "total_pages": 604,
-      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.qalun.json",
-      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/qalun"
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/pages.qalun.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/qalun"
     },
     {
       "slug": "shubah",
       "name": "Shu'bah 'an Asim",
       "name_ar": "شعبة عن عاصم",
       "total_pages": 604,
-      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.shubah.json",
-      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/shubah"
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/pages.shubah.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/shubah"
     },
     {
       "slug": "duri",
       "name": "Al-Duri 'an Abi 'Amr",
       "name_ar": "الدوري عن أبي عمرو",
       "total_pages": 604,
-      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.duri.json",
-      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/duri"
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/pages.duri.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/duri"
     },
     {
       "slug": "susi",
       "name": "Al-Susi 'an Abi 'Amr",
       "name_ar": "السوسي عن أبي عمرو",
       "total_pages": 604,
-      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.susi.json",
-      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/susi"
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/pages.susi.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/susi"
     }
   ]
 }

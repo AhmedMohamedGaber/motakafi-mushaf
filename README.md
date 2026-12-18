@@ -21,8 +21,8 @@
 | --- | --- |
 | **Site** | https://ahmedmohamedgaber.github.io/motakafi-mushaf/ |
 | **Index of all six** | [`pages.json`](pages.json), every set with its manifest and image base; the same entries in [`riwayat.json`](riwayat.json) |
-| **Hafs manifest** | https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.hafs.json |
-| **Hafs image pattern** | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/{page}.webp` |
+| **Hafs manifest** | https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/pages.hafs.json |
+| **Hafs image pattern** | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/hafs/{page}.webp` |
 
 ---
 
@@ -32,9 +32,9 @@ Page 1 of each set, loaded live from the CDN. Same surah, six printed editions:
 
 | | | |
 | :---: | :---: | :---: |
-| <img src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/001.webp" width="220" alt="Hafs page 1, Al-Fatihah"> | <img src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/warsh/001.webp" width="220" alt="Warsh page 1, Al-Fatihah"> | <img src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/qalun/001.webp" width="220" alt="Qalun page 1, Al-Fatihah"> |
+| <img src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/hafs/001.webp" width="220" alt="Hafs page 1, Al-Fatihah"> | <img src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/warsh/001.webp" width="220" alt="Warsh page 1, Al-Fatihah"> | <img src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/qalun/001.webp" width="220" alt="Qalun page 1, Al-Fatihah"> |
 | **حفص عن عاصم**<br>Hafs 'an Asim | **ورش عن نافع**<br>Warsh 'an Nafi' | **قالون عن نافع**<br>Qalun 'an Nafi' |
-| <img src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/shubah/001.webp" width="220" alt="Shu'bah page 1, Al-Fatihah"> | <img src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/duri/001.webp" width="220" alt="Al-Duri page 1, Al-Fatihah"> | <img src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/susi/001.webp" width="220" alt="Al-Susi page 1, Al-Fatihah"> |
+| <img src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/shubah/001.webp" width="220" alt="Shu'bah page 1, Al-Fatihah"> | <img src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/duri/001.webp" width="220" alt="Al-Duri page 1, Al-Fatihah"> | <img src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/susi/001.webp" width="220" alt="Al-Susi page 1, Al-Fatihah"> |
 | **شعبة عن عاصم**<br>Shu'bah 'an Asim | **الدوري عن أبي عمرو**<br>Al-Duri 'an Abi 'Amr | **السوسي عن أبي عمرو**<br>Al-Susi 'an Abi 'Amr |
 
 Each set is the page exactly as the Complex printed it: the border, the surah heading, the verse markers and the page number in the footer all belong to that edition. The script, the dotting and the vowel marks change from one riwayah to the next, so a Warsh or Qalun page can look unfamiliar to a reader raised on Hafs. That is the edition, not a fault in the file.
@@ -68,7 +68,7 @@ Point an image tag at a page:
 
 ```html
 <img
-  src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/001.webp"
+  src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/hafs/001.webp"
   width="654" height="960" loading="lazy"
   alt="Quran mushaf page 1, Al-Fatihah">
 ```
@@ -76,7 +76,7 @@ Point an image tag at a page:
 Or read the index of every set:
 
 ```bash
-curl -s https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json
+curl -s https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/pages.json
 ```
 
 ---
@@ -96,8 +96,8 @@ curl -s https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages
       "name": "Hafs 'an Asim",
       "name_ar": "حفص عن عاصم",
       "total_pages": 604,
-      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.hafs.json",
-      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs"
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/pages.hafs.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/hafs"
     }
   ]
 }
@@ -123,7 +123,7 @@ Each set's manifest is where the pages live, and all six have the same shape.
   "pages": [
     {
       "page_number": 1,
-      "page_url": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/001.webp"
+      "page_url": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/hafs/001.webp"
     }
   ],
   "riwayah": "Hafs 'an Asim",
@@ -150,7 +150,7 @@ Read a set manifest in a browser and preload its first two pages:
 
 ```js
 const manifest = await fetch(
-  'https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.hafs.json'
+  'https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/pages.hafs.json'
 ).then((r) => r.json());
 
 for (const { page_url } of manifest.pages.slice(0, 2)) {
@@ -163,7 +163,7 @@ Read it in Python:
 ```python
 import json, urllib.request
 
-url = "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.hafs.json"
+url = "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/pages.hafs.json"
 manifest = json.load(urllib.request.urlopen(url))
 
 print(manifest["total_pages"], manifest["pages"][603]["page_url"])
@@ -178,7 +178,7 @@ Each set manifest is about 88 KB. The index `pages.json` is about 2 KB.
 One pattern covers a set. `{page}` is the page number from `001` to `604`, zero-padded to three digits, and `{slug}` is the folder name.
 
 ```
-https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/{slug}/{page}.webp
+https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/{slug}/{page}.webp
 ```
 
 | Riwayah | `{slug}` | Example |
@@ -199,7 +199,7 @@ Page 1 is Al-Fatihah and page 604 is the last page of the mushaf, in every set. 
 **JavaScript**
 
 ```js
-const BASE = 'https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images';
+const BASE = 'https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images';
 
 const pageUrl = (riwayah, n) =>
   `${BASE}/${riwayah}/${String(n).padStart(3, '0')}.webp`;
@@ -210,7 +210,7 @@ document.querySelector('img').src = pageUrl('warsh', 42);
 **Python**
 
 ```python
-BASE = "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images"
+BASE = "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images"
 
 def page_url(riwayah: str, n: int) -> str:
     return f"{BASE}/{riwayah}/{n:03d}.webp"
@@ -257,7 +257,7 @@ accept-ranges: bytes
 - **Browser cache:** `max-age=604800` is 7 days, so a page a reader has already opened usually returns without a request.
 - **Edge cache:** `s-maxage=43200` is 12 hours on the jsDelivr edge, so repeat loads land on a nearby node instead of GitHub.
 - **CORS:** `access-control-allow-origin: *` means `fetch`, `XMLHttpRequest` and canvas work from any origin, with no proxy.
-- **`@main` moves:** the URLs point at the branch. Pin a commit instead of the branch when you need a frozen copy: replace `@main` with `@ae7cd52` and the same paths keep serving that revision.
+- **`@v1` is a tag:** every URL above points at the tagged release, so it keeps serving the same bytes. `@main` follows the branch instead, and jsDelivr can serve a branch URL up to 12 hours behind, which is why the documentation and the site read `@v1`. A new tag is cut when the sets change. To pin one exact revision rather than the tag, put a commit hash in place of `@v1`.
 - **Load what is shown:** one set is 70 MB to 102 MB, and six are 477 MB. Lazy-load images, preload the next page or two, and never fetch all 604 at once.
 - **Set `width` and `height`:** 654 × 960 keeps the layout stable while a page loads and prevents reflow when a reader turns the page.
 - **Ranges:** `accept-ranges: bytes` lets a client resume a partial download.
@@ -311,11 +311,11 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 
 **الموقع:** https://ahmedmohamedgaber.github.io/motakafi-mushaf/
 
-**ملف الروابط:** `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json` هو الفهرس: فيه الروايات الستة كلها تحت `riwayat`، كل واحدة بملفها وقاعدة صورها، ومفيش جواه صفحات. ولكل رواية ملف صفحاتها بنفس النمط `pages.<slug>.json`: `pages.hafs.json` و`pages.warsh.json` و`pages.qalun.json` و`pages.shubah.json` و`pages.duri.json` و`pages.susi.json`، ولا استثناء لحفص.
+**ملف الروابط:** `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/pages.json` هو الفهرس: فيه الروايات الستة كلها تحت `riwayat`، كل واحدة بملفها وقاعدة صورها، ومفيش جواه صفحات. ولكل رواية ملف صفحاتها بنفس النمط `pages.<slug>.json`: `pages.hafs.json` و`pages.warsh.json` و`pages.qalun.json` و`pages.shubah.json` و`pages.duri.json` و`pages.susi.json`، ولا استثناء لحفص.
 
 **نمط رابط الصفحة:**
 
-`https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/{الرواية}/{رقم الصفحة}.webp`
+`https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/{الرواية}/{رقم الصفحة}.webp`
 
 أسماء المجلدات: `hafs` و`warsh` و`qalun` و`shubah` و`duri` و`susi`. ورقم الصفحة من `001` إلى `604` بثلاثة أرقام، مثل `001.webp` للفاتحة و`604.webp` لآخر المصحف.
 
@@ -323,7 +323,7 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 
 ```html
 <img
-  src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/warsh/001.webp"
+  src="https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@v1/images/warsh/001.webp"
   width="654" height="960" loading="lazy"
   alt="صفحة ١ من مصحف ورش">
 ```
