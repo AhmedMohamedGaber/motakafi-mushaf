@@ -20,7 +20,7 @@
 | | |
 | --- | --- |
 | **Site** | https://ahmedmohamedgaber.github.io/motakafi-mushaf/ |
-| **All six sets** | [`riwayat.json`](riwayat.json), manifest and image base URL for each riwayah |
+| **Index of all six** | [`pages.json`](pages.json), every set with its manifest and image base; the same entries in [`riwayat.json`](riwayat.json) |
 | **Hafs manifest** | https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.hafs.json |
 | **Hafs image pattern** | `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/{page}.webp` |
 
@@ -73,17 +73,48 @@ Point an image tag at a page:
   alt="Quran mushaf page 1, Al-Fatihah">
 ```
 
-Or read a manifest and loop over it:
+Or read the index of every set:
 
 ```bash
-curl -s https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json | head -20
+curl -s https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json
 ```
 
 ---
 
 ## The API: `pages.json`
 
-Every set has a manifest of the same shape. `pages.json` is the entry point: it carries the index of all six riwayat under `riwayat` plus the 604 Hafs pages, so a client that reads only `pages.json` finds every set. Hafs also has its own `pages.hafs.json`, built exactly like the other five, and the index points at it.
+`pages.json` is the index. One request tells a client every set the repository publishes, with each set's manifest and image base. It holds no page list of its own.
+
+```json
+{
+  "status": "success",
+  "count": 6,
+  "default_riwayah": "hafs",
+  "riwayat": [
+    {
+      "slug": "hafs",
+      "name": "Hafs 'an Asim",
+      "name_ar": "حفص عن عاصم",
+      "total_pages": 604,
+      "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.hafs.json",
+      "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs"
+    }
+  ]
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `status` | string | `"success"` when the index was generated correctly |
+| `count` | number | how many sets this repository publishes, currently `6` |
+| `default_riwayah` | string | the set to open first, `"hafs"` |
+| `riwayat` | array | one entry per set: `slug`, `name`, `name_ar`, `total_pages`, `manifest`, `image_base` |
+
+The six entries are the same ones [`riwayat.json`](riwayat.json) carries, without `default_riwayah`, so a client can read either file.
+
+## A set manifest: `pages.<slug>.json`
+
+Each set's manifest is where the pages live, and all six have the same shape.
 
 ```json
 {
@@ -94,7 +125,13 @@ Every set has a manifest of the same shape. `pages.json` is the entry point: it 
       "page_number": 1,
       "page_url": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/hafs/001.webp"
     }
-  ]
+  ],
+  "riwayah": "Hafs 'an Asim",
+  "riwayah_ar": "حفص عن عاصم",
+  "edition": "KFGQPC Hafs mushaf, Madinah mushaf",
+  "dimensions": "654x960",
+  "format": "webp",
+  "source": null
 }
 ```
 
@@ -102,37 +139,18 @@ Every set has a manifest of the same shape. `pages.json` is the entry point: it 
 | --- | --- | --- |
 | `status` | string | `"success"` when the manifest was generated correctly |
 | `total_pages` | number | always `604` |
-| `riwayat_count` | number | how many sets this repository publishes, currently `6` |
-| `default_riwayah` | string | which set the `pages` array in this file is, `"hafs"` |
-| `riwayat` | array | one entry per set: `slug`, `name`, `name_ar`, `total_pages`, `manifest`, `image_base` |
-| `pages` | array | one entry per page of the default set, in mushaf page order |
+| `pages` | array | one entry per page, in mushaf page order |
 | `pages[].page_number` | number | 1 to 604 |
 | `pages[].page_url` | string | absolute jsDelivr URL for that page |
+| `riwayah`, `riwayah_ar` | string | the set's name in English and Arabic |
+| `edition`, `dimensions`, `format` | string | which Complex edition, `654x960`, `webp` |
+| `source` | string or null | the source PDF for the set; `null` for Hafs, whose source file predates the record |
 
-The `riwayat` block is the same six entries as [`riwayat.json`](riwayat.json). One entry looks like this; the Hafs entry is the same shape, with `pages.hafs.json` and `images/hafs`:
-
-```json
-"riwayat_count": 6,
-"default_riwayah": "hafs",
-"riwayat": [
-  {
-    "slug": "warsh",
-    "name": "Warsh 'an Nafi'",
-    "name_ar": "ورش عن نافع",
-    "total_pages": 604,
-    "manifest": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.warsh.json",
-    "image_base": "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/images/warsh"
-  }
-]
-```
-
-Everything that read `pages.json` before still reads it the same way: the three original keys are unchanged and `pages` still holds the same 604 Hafs entries in the same order.
-
-Read it in a browser and preload the first two pages:
+Read a set manifest in a browser and preload its first two pages:
 
 ```js
 const manifest = await fetch(
-  'https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json'
+  'https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.hafs.json'
 ).then((r) => r.json());
 
 for (const { page_url } of manifest.pages.slice(0, 2)) {
@@ -145,13 +163,13 @@ Read it in Python:
 ```python
 import json, urllib.request
 
-url = "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json"
+url = "https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.hafs.json"
 manifest = json.load(urllib.request.urlopen(url))
 
 print(manifest["total_pages"], manifest["pages"][603]["page_url"])
 ```
 
-The manifests are about 88 KB each.
+Each set manifest is about 88 KB. The index `pages.json` is about 2 KB.
 
 ---
 
@@ -293,7 +311,7 @@ Issues and pull requests are welcome for broken URLs, wrong page numbers, manife
 
 **الموقع:** https://ahmedmohamedgaber.github.io/motakafi-mushaf/
 
-**ملف الروابط:** `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json` هو المدخل: فيه قائمة الروايات الستة كلها تحت `riwayat` وصفحات حفص، فمن يفتحه يجد كل الروايات ومساراتها. ولكل رواية ملفها بنفس النمط `pages.<slug>.json`: `pages.hafs.json` و`pages.warsh.json` و`pages.qalun.json` و`pages.shubah.json` و`pages.duri.json` و`pages.susi.json`، ولا استثناء لحفص.
+**ملف الروابط:** `https://cdn.jsdelivr.net/gh/AhmedMohamedGaber/motakafi-mushaf@main/pages.json` هو الفهرس: فيه الروايات الستة كلها تحت `riwayat`، كل واحدة بملفها وقاعدة صورها، ومفيش جواه صفحات. ولكل رواية ملف صفحاتها بنفس النمط `pages.<slug>.json`: `pages.hafs.json` و`pages.warsh.json` و`pages.qalun.json` و`pages.shubah.json` و`pages.duri.json` و`pages.susi.json`، ولا استثناء لحفص.
 
 **نمط رابط الصفحة:**
 
